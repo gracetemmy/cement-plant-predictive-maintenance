@@ -1,0 +1,439 @@
+{
+  "built_at": "2026-12-22 21:00 UTC",
+  "sklearn_version": "1.8.0",
+  "model_type": "HistGradientBoostingClassifier",
+  "model_params": {
+    "max_iter": 300,
+    "learning_rate": 0.08,
+    "class_weight": "balanced",
+    "random_state": 42
+  },
+  "horizon_hours": 48,
+  "train_cutoff": "2015-10-01",
+  "train_rows": 218100,
+  "test_rows": 73900,
+  "test_positive_rate": 0.03604871447902571,
+  "feature_columns": [
+    "volt",
+    "rotate",
+    "pressure",
+    "vibration",
+    "volt_mean_24h",
+    "volt_std_24h",
+    "volt_mean_72h",
+    "volt_drift",
+    "rotate_mean_24h",
+    "rotate_std_24h",
+    "rotate_mean_72h",
+    "rotate_drift",
+    "pressure_mean_24h",
+    "pressure_std_24h",
+    "pressure_mean_72h",
+    "pressure_drift",
+    "vibration_mean_24h",
+    "vibration_std_24h",
+    "vibration_mean_72h",
+    "vibration_drift",
+    "error_count",
+    "errors_24h",
+    "errors_48h",
+    "age_comp1",
+    "age_comp2",
+    "age_comp3",
+    "age_comp4",
+    "age",
+    "model_model1",
+    "model_model2",
+    "model_model3",
+    "model_model4"
+  ],
+  "sensor_only_features": [
+    "volt",
+    "rotate",
+    "pressure",
+    "vibration",
+    "volt_mean_24h",
+    "volt_std_24h",
+    "volt_mean_72h",
+    "volt_drift",
+    "rotate_mean_24h",
+    "rotate_std_24h",
+    "rotate_mean_72h",
+    "rotate_drift",
+    "pressure_mean_24h",
+    "pressure_std_24h",
+    "pressure_mean_72h",
+    "pressure_drift",
+    "vibration_mean_24h",
+    "vibration_std_24h",
+    "vibration_mean_72h",
+    "vibration_drift",
+    "age_comp1",
+    "age_comp2",
+    "age_comp3",
+    "age_comp4",
+    "age",
+    "model_model1",
+    "model_model2",
+    "model_model3",
+    "model_model4"
+  ],
+  "metrics": {
+    "full": {
+      "pr_auc": 0.958595979216796,
+      "roc_auc": 0.9982613779903774
+    },
+    "sensors_only": {
+      "pr_auc": 0.8974803241644221,
+      "roc_auc": 0.9969549519619006
+    }
+  },
+  "thresholds": {
+    "full": {
+      "amber": 0.03422782141381434,
+      "red": 0.509723961650826,
+      "amber_point": {
+        "threshold": 0.03422782141381434,
+        "precision": 0.5,
+        "recall": 0.9984984984984985,
+        "flagged_periods": 5320
+      },
+      "red_point": {
+        "threshold": 0.509723961650826,
+        "precision": 0.8001237623762376,
+        "recall": 0.9707207207207207,
+        "flagged_periods": 3232
+      }
+    },
+    "sensors_only": {
+      "amber": 0.04000813878370598,
+      "red": 0.7143391279758959,
+      "amber_point": {
+        "threshold": 0.04000813878370598,
+        "precision": 0.5,
+        "recall": 0.9981231231231231,
+        "flagged_periods": 5318
+      },
+      "red_point": {
+        "threshold": 0.7143391279758959,
+        "precision": 0.8001265022137888,
+        "recall": 0.9496996996996997,
+        "flagged_periods": 3162
+      }
+    }
+  },
+  "threshold_rule": {
+    "amber_min_precision": 0.5,
+    "red_min_precision": 0.8
+  },
+  "importance_groups": {
+    "Rotation speed": {
+      "mean": 0.20542349799026435,
+      "std": 0.0019401046684740608
+    },
+    "Voltage": {
+      "mean": 0.09753480205045513,
+      "std": 0.0014823916452892786
+    },
+    "Pressure": {
+      "mean": 0.07714806766521591,
+      "std": 0.0018979079745541664
+    },
+    "Vibration": {
+      "mean": 0.10234134179822049,
+      "std": 0.0010445815779153054
+    },
+    "Error activity": {
+      "mean": 0.17589574437579253,
+      "std": 0.0033461640970333627
+    },
+    "Component age": {
+      "mean": 0.7405084696069631,
+      "std": 0.005092606921817393
+    },
+    "Machine age": {
+      "mean": 0.02900063914723785,
+      "std": 0.001370736793778636
+    }
+  },
+  "importance_features": {
+    "volt": {
+      "mean": 0.002490657321820485,
+      "std": 0.0002059217705136321
+    },
+    "rotate": {
+      "mean": 0.022681529550966955,
+      "std": 0.00020774939130027844
+    },
+    "pressure": {
+      "mean": 0.01493371691980446,
+      "std": 0.0002956841832329449
+    },
+    "vibration": {
+      "mean": 0.009410304971501674,
+      "std": 0.0005864747466717663
+    },
+    "volt_mean_24h": {
+      "mean": 0.02033560966591182,
+      "std": 0.0006414763718103976
+    },
+    "volt_std_24h": {
+      "mean": 0.0006218565556536474,
+      "std": 5.6689769330759145e-05
+    },
+    "volt_mean_72h": {
+      "mean": 0.0006223518566760659,
+      "std": 0.0009051092559746212
+    },
+    "volt_drift": {
+      "mean": -0.0014749608579735691,
+      "std": 0.00037192273450617665
+    },
+    "rotate_mean_24h": {
+      "mean": 0.04144913357101913,
+      "std": 4.8535302149123235e-05
+    },
+    "rotate_std_24h": {
+      "mean": 0.005222981198758932,
+      "std": 0.0001912893088459378
+    },
+    "rotate_mean_72h": {
+      "mean": 0.0070304631436905645,
+      "std": 0.0003395492230206435
+    },
+    "rotate_drift": {
+      "mean": 0.008010937377525637,
+      "std": 0.00019140072892553199
+    },
+    "pressure_mean_24h": {
+      "mean": 0.006141025237876148,
+      "std": 0.00017519095013708455
+    },
+    "pressure_std_24h": {
+      "mean": -0.0001714494320511628,
+      "std": 0.00015857390476778558
+    },
+    "pressure_mean_72h": {
+      "mean": -0.0009038287235304532,
+      "std": 0.00018731977254973013
+    },
+    "pressure_drift": {
+      "mean": 0.0005982740508383433,
+      "std": 0.0001591572007091146
+    },
+    "vibration_mean_24h": {
+      "mean": 0.013763894700076662,
+      "std": 0.00024420026892638705
+    },
+    "vibration_std_24h": {
+      "mean": -0.00019596758332063313,
+      "std": 3.668462008632606e-05
+    },
+    "vibration_mean_72h": {
+      "mean": 0.0005308359864390303,
+      "std": 0.000518316106650728
+    },
+    "vibration_drift": {
+      "mean": 0.0012656649317939195,
+      "std": 5.075243643684854e-05
+    },
+    "error_count": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "errors_24h": {
+      "mean": 0.16221056894710226,
+      "std": 0.006205064416472886
+    },
+    "errors_48h": {
+      "mean": 0.0016511045258421249,
+      "std": 0.00013223696664572767
+    },
+    "age_comp1": {
+      "mean": 0.14352793564830782,
+      "std": 0.0025662689648061413
+    },
+    "age_comp2": {
+      "mean": 0.20283964622521936,
+      "std": 0.000347311734826949
+    },
+    "age_comp3": {
+      "mean": 0.16523212722583647,
+      "std": 0.007979582294986774
+    },
+    "age_comp4": {
+      "mean": 0.2096707630040633,
+      "std": 0.005155459846988722
+    },
+    "age": {
+      "mean": 0.03288375449783717,
+      "std": 0.0008335232367263748
+    },
+    "Machine model": {
+      "mean": 0.028751847218110044,
+      "std": 0.0012839473078925436
+    }
+  },
+  "typical_values": {
+    "volt": 170.32591971524099,
+    "rotate": 448.956077614665,
+    "pressure": 100.159508125914,
+    "vibration": 40.119742043897965,
+    "volt_mean_24h": 170.17999885779668,
+    "volt_std_24h": 8.30753148448892,
+    "volt_mean_72h": 170.18531099696656,
+    "volt_drift": -0.04024176231988008,
+    "rotate_mean_24h": 449.396607771008,
+    "rotate_std_24h": 27.75690580336188,
+    "rotate_mean_72h": 449.3328847720042,
+    "rotate_drift": 0.15508101668842755,
+    "pressure_mean_24h": 100.07158613023772,
+    "pressure_std_24h": 5.563031331505935,
+    "pressure_mean_72h": 100.08082736067591,
+    "pressure_drift": -0.018678332695074573,
+    "vibration_mean_24h": 40.0658283004962,
+    "vibration_std_24h": 2.773733294522157,
+    "vibration_mean_72h": 40.06841717115245,
+    "vibration_drift": -0.014563466508576539,
+    "error_count": 0.0,
+    "errors_24h": 0.0,
+    "errors_48h": 0.0,
+    "age_comp1": 765.0,
+    "age_comp2": 693.0,
+    "age_comp3": 798.0,
+    "age_comp4": 771.0,
+    "age": 12.0
+  },
+  "normal_range": {
+    "volt": [
+      155.90424882688936,
+      186.08510054663432
+    ],
+    "rotate": [
+      395.1728892926926,
+      497.1387860211214
+    ],
+    "pressure": [
+      90.556830389986,
+      111.42464073499423
+    ],
+    "vibration": [
+      35.30560838010485,
+      45.69844513401283
+    ],
+    "volt_mean_24h": [
+      165.02096072408554,
+      176.7201209055764
+    ],
+    "volt_std_24h": [
+      4.790467600844294,
+      12.577673339931003
+    ],
+    "volt_mean_72h": [
+      167.18020839653914,
+      177.08732716866282
+    ],
+    "volt_drift": [
+      -5.136462394165514,
+      4.795366885641314
+    ],
+    "rotate_mean_24h": [
+      427.3199269162407,
+      466.5821514557864
+    ],
+    "rotate_std_24h": [
+      16.140784364089935,
+      42.44333080674699
+    ],
+    "rotate_mean_72h": [
+      420.6755273887221,
+      459.49950395893893
+    ],
+    "rotate_drift": [
+      -15.944449266736518,
+      17.78914831135191
+    ],
+    "pressure_mean_24h": [
+      96.64730052792332,
+      104.58489410172776
+    ],
+    "pressure_std_24h": [
+      3.213390323378739,
+      8.66000135042715
+    ],
+    "pressure_mean_72h": [
+      98.05222718122383,
+      107.50625284864249
+    ],
+    "pressure_drift": [
+      -3.5611423809208973,
+      3.284692590386054
+    ],
+    "vibration_mean_24h": [
+      38.349414001800916,
+      42.33523231487811
+    ],
+    "vibration_std_24h": [
+      1.6201384522288593,
+      4.284312317795315
+    ],
+    "vibration_mean_72h": [
+      39.061106496883056,
+      43.46600827943848
+    ],
+    "vibration_drift": [
+      -1.7944721134430366,
+      1.6247654386232253
+    ],
+    "error_count": [
+      0.0,
+      0.0
+    ],
+    "errors_24h": [
+      0.0,
+      1.0
+    ],
+    "errors_48h": [
+      0.0,
+      1.0
+    ],
+    "age_comp1": [
+      60.0,
+      5118.0
+    ],
+    "age_comp2": [
+      54.0,
+      5103.0
+    ],
+    "age_comp3": [
+      60.0,
+      5022.0
+    ],
+    "age_comp4": [
+      57.0,
+      4875.0
+    ],
+    "age": [
+      2.0,
+      20.0
+    ]
+  },
+  "training_sensor_range": {
+    "volt": [
+      97.333603782359,
+      250.870453189317
+    ],
+    "rotate": [
+      138.432075304341,
+      681.038501302926
+    ],
+    "pressure": [
+      51.2371057734253,
+      185.951997730866
+    ],
+    "vibration": [
+      14.877053998383,
+      76.7910723016723
+    ]
+  }
+}

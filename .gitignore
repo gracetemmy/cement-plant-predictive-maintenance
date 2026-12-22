@@ -4,3 +4,5 @@ analysis/feature_table.csv
 .ipynb_checkpoints/
 __pycache__/
 .venv/
+.pytest_cache/
+*.log
