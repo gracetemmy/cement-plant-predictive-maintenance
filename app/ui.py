@@ -10,7 +10,7 @@ from pdm import config as C
 
 CSS = """
 <style>
-.block-container { padding-top: 1.6rem; padding-bottom: 3rem; max-width: 1320px; }
+.block-container { padding-top: 3.6rem; padding-bottom: 3rem; max-width: 1320px; }
 #MainMenu, footer, [data-testid="stStatusWidget"] { visibility: hidden; }
 h1, h2, h3 { color: #191919; letter-spacing: -0.01em; }
 .pdm-header { display:flex; justify-content:space-between; align-items:flex-end; gap:16px;
