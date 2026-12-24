@@ -1,5 +1,7 @@
 # Cement Plant Predictive Maintenance
 
+**[▶ Open the live app](https://gracetemmy-cement-plant-predictive-mainten-streamlit-app-texlsa.streamlit.app/)**
+
 **An early-warning system that flags equipment likely to fail within 48 hours, so maintenance teams can plan a stop instead of reacting to a breakdown.** It includes the original analysis and a working web application that maintenance engineers can use without writing any code.
 
 > **Dangote Cement (DCP) Challenge entry, Track 2: Predictive Maintenance & Reliability Early-Warning System.**
