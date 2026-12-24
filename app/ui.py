@@ -12,36 +12,40 @@ CSS = """
 <style>
 .block-container { padding-top: 3.6rem; padding-bottom: 3rem; max-width: 1320px; }
 #MainMenu, footer, [data-testid="stStatusWidget"] { visibility: hidden; }
-h1, h2, h3 { color: #191919; letter-spacing: -0.01em; }
+h1, h2, h3 { color: #1F1B16; letter-spacing: -0.01em; }
+[data-testid="stSidebar"] { border-right: 1px solid #E6DCC8; }
 .pdm-header { display:flex; justify-content:space-between; align-items:flex-end; gap:16px;
-  border-bottom:1px solid #e7e7e7; padding-bottom:14px; margin-bottom:18px; flex-wrap:wrap; }
-.pdm-header h1 { font-size:1.5rem; font-weight:650; margin:0; padding:0; }
-.pdm-header p { color:#666; margin:4px 0 0; font-size:.92rem; }
-.pdm-chip { font-size:.78rem; color:#3d4b5c; background:#f1f4f8; border:1px solid #e1e6ee;
+  border-bottom:1px solid #E6DCC8; padding-bottom:14px; margin-bottom:18px; flex-wrap:wrap; }
+.pdm-header h1 { font-size:1.6rem; font-weight:650; margin:0; padding:0; }
+.pdm-header p { color:#6B6256; margin:4px 0 0; font-size:.92rem; }
+.pdm-chip { font-size:.78rem; color:#4f4537; background:#F2EADB; border:1px solid #E4D9C4;
   border-radius:999px; padding:4px 10px; white-space:nowrap; font-variant-numeric:tabular-nums; }
-.kpi { border:1px solid rgba(11,11,11,.10); border-radius:8px; padding:14px 16px 12px; background:#fff;
-  min-height:112px; }
+.kpi { border:1px solid rgba(70,50,20,.12); border-radius:10px; padding:14px 16px 12px; background:#FFFDF8;
+  min-height:112px; box-shadow:0 1px 2px rgba(70,50,20,.04); transition:box-shadow .15s ease, transform .15s ease; }
+.kpi:hover { box-shadow:0 4px 14px rgba(70,50,20,.10); transform:translateY(-1px); }
+.chart-card { border:1px solid rgba(70,50,20,.12); border-radius:10px; background:#FFFDF8; padding:14px 16px 6px;
+  box-shadow:0 1px 2px rgba(70,50,20,.04); }
 .kpi.lvl { border-left:4px solid var(--c); }
-.kpi-label { font-size:.72rem; color:#666; text-transform:uppercase; letter-spacing:.05em; font-weight:600; }
-.kpi-value { font-size:1.8rem; font-weight:650; color:#191919; line-height:1.15; margin-top:6px; }
-.kpi-sub { font-size:.8rem; color:#666; margin-top:2px; }
-.section-title { font-size:1rem; font-weight:650; color:#191919; margin:6px 0 0; }
-.section-cap { font-size:.84rem; color:#666; margin:2px 0 8px; }
+.kpi-label { font-size:.72rem; color:#6B6256; text-transform:uppercase; letter-spacing:.05em; font-weight:600; }
+.kpi-value { font-size:1.8rem; font-weight:650; color:#1F1B16; line-height:1.15; margin-top:6px; }
+.kpi-sub { font-size:.8rem; color:#6B6256; margin-top:2px; }
+.section-title { font-size:1.08rem; font-weight:650; color:#1F1B16; margin:10px 0 0; }
+.section-cap { font-size:.85rem; color:#6B6256; margin:2px 0 8px; }
 .badge { display:inline-block; padding:2px 9px; border-radius:4px; font-weight:600; font-size:.8rem; }
-.level-card { border:1px solid rgba(11,11,11,.10); border-top:4px solid var(--c); border-radius:8px;
-  padding:12px 14px; background:#fff; height:100%; }
-.level-card h4 { margin:0 0 4px; font-size:.95rem; color:#191919; }
+.level-card { border:1px solid rgba(70,50,20,.12); border-top:4px solid var(--c); border-radius:10px;
+  padding:12px 14px; background:#FFFDF8; height:100%; }
+.level-card h4 { margin:0 0 4px; font-size:.95rem; color:#1F1B16; }
 .level-card p { margin:0; font-size:.84rem; color:#444; }
-.level-card .rule { color:#666; font-size:.78rem; margin-top:6px; font-variant-numeric:tabular-nums; }
-.side-brand { font-weight:700; font-size:1.02rem; color:#191919; line-height:1.2; }
-.side-brand span { display:block; font-weight:500; font-size:.78rem; color:#666; margin-top:2px; }
-.side-label { font-size:.72rem; color:#666; text-transform:uppercase; letter-spacing:.05em;
+.level-card .rule { color:#6B6256; font-size:.78rem; margin-top:6px; font-variant-numeric:tabular-nums; }
+.side-label { font-size:.72rem; color:#6B6256; text-transform:uppercase; letter-spacing:.05em;
   font-weight:600; margin:14px 0 4px; }
-.notice { border:1px solid #e1e6ee; background:#f7f9fc; border-radius:8px; padding:10px 14px;
-  font-size:.85rem; color:#3d4b5c; }
-.empty { border:1px dashed #c9d2de; border-radius:8px; padding:28px; text-align:center; color:#666; }
-.empty b { color:#191919; display:block; margin-bottom:4px; }
-.foot { color:#888; font-size:.76rem; border-top:1px solid #e7e7e7; margin-top:32px; padding-top:10px; }
+.notice { border:1px solid #E4D9C4; background:#F5EEDF; border-radius:10px; padding:10px 14px;
+  font-size:.85rem; color:#4f4537; }
+.empty { border:1px dashed #D6C9B0; border-radius:10px; padding:28px; text-align:center; color:#6B6256;
+  background:#FFFDF8; }
+.empty b { color:#1F1B16; display:block; margin-bottom:4px; }
+.hint { font-size:.8rem; color:#6B6256; margin:-2px 0 6px; }
+.foot { color:#8a7f70; font-size:.76rem; border-top:1px solid #E6DCC8; margin-top:32px; padding-top:10px; }
 [data-testid="stMetricValue"] { font-size:1.5rem; }
 </style>
 """
@@ -92,6 +96,10 @@ def level_cards(thresholds: dict) -> None:
             st.markdown(f'<div class="level-card" style="--c:{C.RISK_COLORS[lvl]}"><h4>{C.RISK_ICONS[lvl]} '
                         f'{titles[lvl]}</h4><p>{html.escape(C.RISK_ACTIONS[lvl])}</p>'
                         f'<div class="rule">{rules[lvl]}</div></div>', unsafe_allow_html=True)
+
+
+def hint(text: str) -> None:
+    st.markdown(f'<div class="hint">{html.escape(text)}</div>', unsafe_allow_html=True)
 
 
 def notice(text: str) -> None:

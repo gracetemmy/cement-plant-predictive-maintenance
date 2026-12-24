@@ -88,11 +88,15 @@ RISK_ACTIONS = {
     "Green": "No action. Normal monitoring continues.",
 }
 
-# --- Chart chrome (light theme) ----------------------------------------------
-INK = "#191919"
-INK_2 = "#666666"
-GRID = "#e7e7e7"
-AXIS = "#c2c2c2"
+# --- Chart chrome (warm cream theme) -----------------------------------------
+SURFACE = "#FAF6EE"           # page background (cream)
+CARD = "#FFFDF8"              # cards, hover labels
+INK = "#1F1B16"
+INK_2 = "#6B6256"
+GRID = "#ECE4D4"
+AXIS = "#CBBFA8"
 SERIES_1 = "#257de0"
 SERIES_2 = "#f47230"
-NEUTRAL = "#9a9a9a"
+NEUTRAL = "#9a8f7e"
+# Sequential blue ramp (light = low, dark = high) for the risk heatmap.
+SEQ_BLUE = ["#f3efe6", "#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]

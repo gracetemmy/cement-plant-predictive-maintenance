@@ -122,7 +122,7 @@ left, right = st.columns([1, 1.4], gap="large")
 with left:
     ui.section("Risk distribution", "Latest period per machine")
     st.plotly_chart(charts.level_bars(counts), width="stretch", config=components.PLOT_CFG)
-    st.plotly_chart(charts.ranked_risk(latest, res.thresholds), width="stretch", config=components.PLOT_CFG)
+    st.plotly_chart(charts.ranked_risk(latest, res.thresholds, clickable=False), width="stretch", config=components.PLOT_CFG)
 with right:
     ui.section("Latest score per machine", "Machines needing attention are at the top.")
     tbl = pd.DataFrame({"Machine": latest["machineID"], "Level": latest["level"].map(ui.level_label),

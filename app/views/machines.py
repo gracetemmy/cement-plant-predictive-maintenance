@@ -55,23 +55,32 @@ with k[4]:
 
 st.write("")
 start = t - pd.Timedelta(days=days)
-series = ref[(ref["machineID"] == mid) & (ref["datetime"] > start) & (ref["datetime"] <= t)]
+lo, _ = state.time_bounds()
+full = ref[(ref["machineID"] == mid) & (ref["datetime"] <= t)]
+series = full[full["datetime"] > start]
 fwin = fails[(fails["datetime"] > start) & (fails["datetime"] <= t)]
 mwin = maint[(maint["datetime"] > start) & (maint["datetime"] <= t)]
+fall = fails[(fails["datetime"] >= lo) & (fails["datetime"] <= t)]
+mall = maint[(maint["datetime"] >= lo) & (maint["datetime"] <= t)]
 
-ui.section("Risk over time", f"Last {days} days, scored every 3 hours. Crosses mark failures, triangles "
-           "mark planned replacements.")
-st.plotly_chart(charts.machine_risk_trend(series, th, fwin, mwin), width="stretch",
-                config=components.PLOT_CFG)
+ui.section("Risk over time", f"Scored every 3 hours since 1 Oct 2015, opening on the last {days} days. Use the "
+           "buttons or the slider to move through time; drag on the chart to zoom. Crosses mark failures, "
+           "triangles mark planned replacements; click the legend to hide either.")
+components.chart(charts.machine_risk_trend(full, th, fall, mall, initial_days=days), key=f"mtrend{mid}")
 
 tab1, tab2, tab3 = st.tabs(["Why this score", "Sensor readings", "Components and events"])
 with tab1:
     components.explanation(b, row, lvl, key=f"m{mid}")
 with tab2:
-    ui.section("Sensor readings", "Light line: 3-hour average. Blue line: 24-hour mean. Grey band: normal range "
-               "from healthy training periods.")
-    st.plotly_chart(charts.sensor_panels(series, b.meta["normal_range"]), width="stretch",
-                    config=components.PLOT_CFG)
+    ui.section("Sensor readings", f"Last {days} days. Light line: 3-hour average. Blue line: 24-hour mean. "
+               "Shaded band: normal range from healthy training periods.")
+    picked = st.pills("Sensors", list(charts.SENSOR_TITLES), selection_mode="multi",
+                      default=list(charts.SENSOR_TITLES), format_func=lambda s: charts.SENSOR_TITLES[s],
+                      key="m_sensors")
+    if not picked:
+        ui.empty_state("No sensor selected", "Choose at least one sensor above.")
+    else:
+        components.chart(charts.sensor_panels(series, b.meta["normal_range"], picked), key=f"msens{mid}")
 with tab3:
     a, c = st.columns(2, gap="large")
     with a:

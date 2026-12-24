@@ -9,7 +9,44 @@ from pdm import charts, explain
 from pdm import config as C
 from pdm.model import ModelBundle
 
-PLOT_CFG = {"displayModeBar": False}
+PLOT_CFG = charts.PLOT_CONFIG
+MACHINE_PAGE = "app/views/machines.py"
+
+
+def chart(fig, key: str | None = None) -> None:
+    """Show a chart with the zoom / pan / download toolbar."""
+    st.plotly_chart(fig, width="stretch", config=PLOT_CFG, key=key)
+
+
+def drill_chart(fig, key: str) -> None:
+    """Show a chart where clicking a machine opens it in Machine monitor.
+    Each clickable point carries the machine ID as the first item of its customdata."""
+    event = st.plotly_chart(fig, width="stretch", config=PLOT_CFG, key=key,
+                            on_select="rerun", selection_mode="points")
+    points = (event or {}).get("selection", {}).get("points", []) if isinstance(event, dict) else \
+        getattr(getattr(event, "selection", None), "points", []) or []
+    for p in points:
+        mid = _machine_from_point(p)
+        if mid is not None:
+            open_machine(mid, key)
+
+
+def _machine_from_point(p) -> int | None:
+    cd = p.get("customdata") if isinstance(p, dict) else None
+    if isinstance(cd, (list, tuple)) and cd:
+        cd = cd[0]
+    try:
+        return int(float(cd))
+    except (TypeError, ValueError):
+        x = str(p.get("x", "")) if isinstance(p, dict) else ""
+        return int(x[1:]) if x.startswith("M") and x[1:].isdigit() else None
+
+
+def open_machine(mid: int, chart_key: str | None = None) -> None:
+    st.session_state["machine_id"] = int(mid)
+    if chart_key and chart_key in st.session_state:
+        del st.session_state[chart_key]      # so coming back does not re-trigger the click
+    st.switch_page(MACHINE_PAGE)
 
 
 def explanation(bundle: ModelBundle, row: pd.Series, level: str, variant: str = "full", key: str = "") -> None:
@@ -21,7 +58,7 @@ def explanation(bundle: ModelBundle, row: pd.Series, level: str, variant: str = 
     with a:
         ui.section("What moves this score", "Change in the score if one group of readings were set to typical "
                    "healthy values. Red bars push risk up; blue bars hold it down.")
-        st.plotly_chart(charts.contribution_bars(contrib), width="stretch", config=PLOT_CFG, key=f"contrib{key}")
+        chart(charts.contribution_bars(contrib), key=f"contrib{key}")
     with b:
         ui.section("Readings against the normal range", "Normal range = middle 90% of healthy training periods.")
         ev = evidence[evidence["feature"].isin(_evidence_features(contrib))].copy()
